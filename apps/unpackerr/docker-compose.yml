@@ -1,19 +1,24 @@
 services:
-  # Headless daemon that extracts completed downloads for the *arr apps.
+  # Daemon that extracts completed downloads for the *arr apps.
   # It mounts the same ${ROOT_FOLDER_HOST}/media volume as the official Runtipi
   # Sonarr/Radarr apps, so the paths those apps report via their API resolve to
   # the same files here. Runs as 1000:1000 to match the files those apps write.
-  # Its built-in web server (enabled below) serves a status page + Prometheus
-  # metrics on 5656, which is what Runtipi/Traefik routes the app domain to.
+  # Its built-in web server serves the web UI (login required), HTTP API and
+  # Prometheus metrics on 5656, which is what Runtipi/Traefik routes to.
   unpackerr:
-    image: golift/unpackerr:0.15.2
+    image: golift/unpackerr:1.1.0
     user: "1000:1000"
     environment:
       - TZ=${TZ}
-      # Enable the web server so there is a port to route to.
+      # Web UI / API listen address. /metrics requires an API key with
+      # system:metrics:read (create one in the UI).
       - UN_WEBSERVER_METRICS=true
       - UN_WEBSERVER_LISTEN_ADDR=0.0.0.0:5656
-      # *arr integrations (left blank if the form field is empty).
+      # Do NOT add UN_WEBSERVER_UI_PASSWORD here: an empty value wipes the
+      # stored password hash. On first start Unpackerr logs a temporary
+      # password for user "admin"; change it in the UI.
+      # *arr integrations (left blank if the form field is empty). Fields set
+      # by env vars are locked in the UI.
       - UN_SONARR_0_URL=${UN_SONARR_0_URL}
       - UN_SONARR_0_API_KEY=${UN_SONARR_0_API_KEY}
       - UN_RADARR_0_URL=${UN_RADARR_0_URL}
@@ -21,10 +26,28 @@ services:
     volumes:
       # Same media root the official *arr apps mount, so download paths match.
       - ${ROOT_FOLDER_HOST}/media:/media
+      # In Docker, Unpackerr writes unpackerr.conf (UI settings, hashed UI
+      # password, API keys) and its history file here when /config exists.
+      - ${APP_DATA_DIR}/data/config:/config
+    depends_on:
+      unpackerr-init:
+        condition: service_completed_successfully
     restart: unless-stopped
     x-runtipi:
       is_main: true
       internal_port: 5656
+
+  # One-shot: make /config writable by 1000:1000. Docker creates a missing
+  # bind-mount source as root, which the main container (running as 1000)
+  # can't write to. Reuses the unpackerr image (Alpine) so there is only one
+  # image for Renovate to track. Same pattern as the official n8n-2 app.
+  unpackerr-init:
+    image: golift/unpackerr:1.1.0
+    user: "0:0"
+    entrypoint: ["sh", "-c", "chown -R 1000:1000 /config"]
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+    restart: "no"
 
 x-runtipi:
   schema_version: 2
