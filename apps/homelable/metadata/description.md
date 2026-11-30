@@ -5,7 +5,9 @@ Homelable is a self-hosted app that visualizes your homelab infrastructure as an
 ## Features
 
 - **Network discovery & monitoring** — scan your LAN to identify machines, devices and services, with continuous health checks via ping, TCP, HTTP/HTTPS, SSH, Prometheus and health endpoints. Online/offline status renders in real time on the canvas.
-- **Smart integrations** — import topology from Zigbee2MQTT, Z-Wave JS UI and Proxmox VE (hosts, VMs, LXC containers), plus MQTT broker connectivity for wireless devices.
+- **Smart integrations** — import topology from Zigbee2MQTT, Z-Wave JS UI, Proxmox VE (hosts, VMs, LXC containers), UniFi Network and Unraid (Docker containers and VMs), plus MQTT broker connectivity for wireless devices.
+- **Device Inventory & documentation** — every device lives in an inventory that canvases draw from, with a markdown documentation space (revisions, wiki-links, full-text search) attached to devices, nodes and canvases.
+- **Rack view** — a rack canvas with mounted devices, faceplates and port-to-port patching.
 - **Visualization & sharing** — customizable node designs with style templates, a read-only public Live View, PNG export, and an interactive pan/zoom canvas.
 - **MCP server** — AI clients such as Claude Code and Claude Desktop can read and modify your topology through the bundled MCP server on host port `8001`. It always runs; just ignore it if you don't use AI integrations.
 
