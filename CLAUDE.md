@@ -51,6 +51,7 @@ Conventions worth copying from the official store:
 - `config.json` needs `dynamic_config: true` for schema_version 2 compose.
 - Use `${APP_DATA_DIR}` for persistent volume paths and `${ENV_VAR}` for `form_fields` values injected at runtime.
 - Browser-reachable services (frontends calling an API directly) need a host `ports:` mapping; internal-only services (e.g. Redis) do not.
+- **No one-shot init containers** (`restart: "no"` + `depends_on: condition: service_completed_successfully`). Runtipi labels every service `runtipi.managed=true` (it overwrites any value you set), and its 5-minute status sync marks the app `stopped` if any labelled container isn't running, so an exited init container makes the app look stopped in the UI. To pre-create a writable bind-mount dir for a non-root image, ship it in the app's `data/` folder (e.g. `data/config/.gitkeep`): Runtipi copies `data/` into `${APP_DATA_DIR}/data` on install and chmods the tree `a+rwx` before the first `compose up`.
 
 ## Version updates
 
