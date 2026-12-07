@@ -28,26 +28,14 @@ services:
       - ${ROOT_FOLDER_HOST}/media:/media
       # In Docker, Unpackerr writes unpackerr.conf (UI settings, hashed UI
       # password, API keys) and its history file here when /config exists.
+      # The host dir ships in this app's data/ folder, so Runtipi creates it
+      # on install and chmods it a+rwx before the first `compose up`; that
+      # lets this container (uid 1000) write to it without a root init step.
       - ${APP_DATA_DIR}/data/config:/config
-    depends_on:
-      unpackerr-init:
-        condition: service_completed_successfully
     restart: unless-stopped
     x-runtipi:
       is_main: true
       internal_port: 5656
-
-  # One-shot: make /config writable by 1000:1000. Docker creates a missing
-  # bind-mount source as root, which the main container (running as 1000)
-  # can't write to. Reuses the unpackerr image (Alpine) so there is only one
-  # image for Renovate to track. Same pattern as the official n8n-2 app.
-  unpackerr-init:
-    image: golift/unpackerr:1.1.0
-    user: "0:0"
-    entrypoint: ["sh", "-c", "chown -R 1000:1000 /config"]
-    volumes:
-      - ${APP_DATA_DIR}/data/config:/config
-    restart: "no"
 
 x-runtipi:
   schema_version: 2
