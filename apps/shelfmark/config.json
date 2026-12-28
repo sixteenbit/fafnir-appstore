@@ -1,0 +1,29 @@
+{
+  "name": "Shelfmark",
+  "id": "shelfmark",
+  "available": true,
+  "short_desc": "Search and request books for Calibre-Web Automated.",
+  "author": "calibrain",
+  "port": 8084,
+  "categories": ["books", "media"],
+  "description": "Shelfmark searches for books and audiobooks through Prowlarr and other sources, sends them to your download client, and drops finished books into Calibre-Web Automated's ingest folder. Requires the calibre-web-automated app from this store: install that first. Sign in with your Calibre-Web Automated account.",
+  "tipi_version": 1,
+  "version": "v1.9.1",
+  "source": "https://github.com/calibrain/shelfmark",
+  "website": "https://github.com/calibrain/shelfmark",
+  "exposable": true,
+  "dynamic_config": true,
+  "supported_architectures": ["arm64", "amd64"],
+  "created_at": 1798492876000,
+  "updated_at": 1798492876000,
+  "form_fields": [
+    {
+      "type": "password",
+      "label": "API key",
+      "env_variable": "SHELFMARK_API_KEY",
+      "min": 32,
+      "required": true,
+      "hint": "Make one with: openssl rand -hex 32. Enter the same key in Calibre-Web Automated under Settings > Integrations. It has admin rights, so treat it like a password."
+    }
+  ]
+}

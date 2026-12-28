@@ -1,0 +1,34 @@
+services:
+  # Book search and download companion for this store's calibre-web-automated
+  # (CWA) app. It writes finished books into CWA's ingest folder and uses CWA's
+  # accounts for sign-in, so install CWA first.
+  # The lite image leaves out the bundled browser, which Prowlarr plus a
+  # download client doesn't need.
+  shelfmark:
+    image: ghcr.io/calibrain/shelfmark-lite:v1.9.1
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=${TZ}
+      # Shelfmark has no login by default, and its admins can run scripts on the
+      # server. This requires a CWA account from the first start.
+      - AUTH_METHOD=cwa
+      # CWA sends this key when it searches and requests books. It has admin rights.
+      - SHELFMARK_API_KEY=${SHELFMARK_API_KEY}
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+      # Shelfmark's output folder is CWA's ingest folder.
+      - ${APP_DATA_DIR}/../calibre-web-automated/data/ingest:/books
+      # Holds app.db (CWA's accounts). Mount the folder, not the file, so that
+      # Shelfmark also sees recent changes waiting in app.db-wal.
+      - ${APP_DATA_DIR}/../calibre-web-automated/data/config:/auth:ro
+      # Same root as the official download clients, so the paths they report match.
+      - ${ROOT_FOLDER_HOST}/media:/media
+    restart: unless-stopped
+    x-runtipi:
+      is_main: true
+      internal_port: 8084
+
+x-runtipi:
+  schema_version: 2
+  overrides: []
