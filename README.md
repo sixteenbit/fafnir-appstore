@@ -16,6 +16,7 @@ Requires Runtipi `v4.0.0`+ (apps use dynamic compose `schema_version: 2`).
 | homelable     | Interactive homelab network map with live status monitoring |
 | opengist      | Self-hosted pastebin powered by Git (a personal GitHub Gist) |
 | outline       | Self-hosted team knowledge base / wiki (Notion alternative) |
+| shelfmark     | Book search and requests for calibre-web-automated      |
 | ubooquity     | Lightweight home server for your comics and ebooks      |
 | unpackerr     | Auto-extracts downloaded archives for Sonarr/Radarr     |
 | whoami        | Tiny test app to confirm the store loads                |
