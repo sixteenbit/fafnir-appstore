@@ -1,0 +1,20 @@
+{
+  "name": "Calibre-Web Automated",
+  "id": "calibre-web-automated",
+  "available": true,
+  "short_desc": "Self-hosted ebook library with automatic import and e-reader sync.",
+  "author": "crocodilestick",
+  "port": 8083,
+  "categories": ["books", "media"],
+  "description": "Calibre-Web Automated (CWA) is a self-hosted ebook library built on Calibre. Drop books into the ingest folder and they are imported into your library automatically. Read in the browser, send books to a Kindle, or sync with Kobo, KOReader and OPDS apps. Sign in with admin / admin123 and change the password before exposing the app.",
+  "tipi_version": 1,
+  "version": "v5.0.0",
+  "source": "https://github.com/crocodilestick/Calibre-Web-Automated",
+  "website": "https://calibre-web-automated.org/",
+  "exposable": true,
+  "dynamic_config": true,
+  "supported_architectures": ["arm64", "amd64"],
+  "created_at": 1798491764000,
+  "updated_at": 1798491764000,
+  "form_fields": []
+}
