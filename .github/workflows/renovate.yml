@@ -42,4 +42,12 @@ jobs:
         run: bun install -g renovate@40
 
       - name: Run renovate
-        run: LOG_LEVEL=${{ github.event.inputs.log_level || 'INFO' }} renovate --token ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }}
+        # GitHub holds workflow runs on PRs opened with GITHUB_TOKEN for manual
+        # approval, so the Test workflow never runs on them. RENOVATE_TOKEN is a
+        # fine-grained personal access token for this repository, with read/write
+        # access to Contents, Pull requests, Issues and Commit statuses. Without
+        # it, this falls back to GITHUB_TOKEN.
+        env:
+          LOG_LEVEL: ${{ github.event.inputs.log_level || 'INFO' }}
+          RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN || secrets.GITHUB_TOKEN }}
+        run: renovate ${{ github.repository }}
