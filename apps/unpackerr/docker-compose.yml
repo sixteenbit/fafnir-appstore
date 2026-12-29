@@ -6,7 +6,7 @@ services:
   # Its built-in web server serves the web UI (login required), HTTP API and
   # Prometheus metrics on 5656, which is what Runtipi/Traefik routes to.
   unpackerr:
-    image: golift/unpackerr:1.1.0
+    image: golift/unpackerr:v1.1.1
     user: "1000:1000"
     environment:
       - TZ=${TZ}
