@@ -5,7 +5,7 @@ services:
   # The lite image leaves out the bundled browser, which Prowlarr plus a
   # download client doesn't need.
   shelfmark:
-    image: ghcr.io/calibrain/shelfmark-lite:v1.9.1
+    image: ghcr.io/calibrain/shelfmark-lite:v1.9.2
     environment:
       - PUID=1000
       - PGID=1000
